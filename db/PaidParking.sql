@@ -293,15 +293,15 @@ INSERT INTO payments (session_id, amount, paid_at) VALUES
 
 
 SELECT
-    SUM(amount)
+SUM(amount)
 FROM payments
 WHERE DATE_TRUNC('month', paid_at) = DATE_TRUNC('month', CURRENT_DATE);
 
 
 
 SELECT
-    c.plate_number,
-    SUM(ps.exited_at - ps.entered_at) AS total_time
+c.plate_number,
+SUM(ps.exited_at - ps.entered_at) AS total_time
 FROM parking_sessions ps
 JOIN cars c ON ps.car_id = c.car_id
 GROUP BY c.car_id, c.plate_number
@@ -310,8 +310,8 @@ LIMIT 1;
 
 
 SELECT
-    b.name,
-    COUNT(*) AS total
+b.name,
+COUNT(*) AS total
 FROM parking_sessions ps
 JOIN cars c ON ps.car_id = c.car_id
 JOIN brands b ON c.brand_id = b.brand_id
@@ -320,8 +320,8 @@ ORDER BY total DESC;
 
 
 SELECT
-    s.space_number,
-    COUNT(ps.session_id) AS total
+s.space_number,
+COUNT(ps.session_id) AS total
 FROM parking_spaces s
 LEFT JOIN parking_sessions ps ON s.space_id = ps.space_id
 GROUP BY s.space_id, s.space_number
@@ -330,8 +330,8 @@ LIMIT 1;
 
 
 SELECT
-    cl.full_name,
-    COUNT(*) AS total
+cl.full_name,
+COUNT(*) AS total
 FROM clients cl
 JOIN cars c ON cl.client_id = c.client_id
 JOIN parking_sessions ps ON c.car_id = ps.car_id
