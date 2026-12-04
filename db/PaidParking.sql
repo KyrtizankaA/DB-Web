@@ -325,7 +325,7 @@ COUNT(ps.session_id) AS total
 FROM parking_spaces s
 LEFT JOIN parking_sessions ps ON s.space_id = ps.space_id
 GROUP BY s.space_id, s.space_number
-ORDER BY total ASC
+ORDER BY total 
 LIMIT 1;
 
 
