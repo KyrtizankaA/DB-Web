@@ -175,16 +175,16 @@ INSERT INTO parking_lots (name, address, hourly_rate) VALUES
     ('Люкс-Парк', 'Сургут, ул. 30 лет Победы, 1', 180.00);
 
 INSERT INTO parking_spaces (parking_lot_id, space_number) VALUES
-    (1, 1), (2, 1), (3, 1), (4, 1), (5, 1),
-    (6, 1), (7, 1), (8, 1), (9, 1), (10, 1),
-    (11, 1), (12, 1), (13, 1), (14, 1), (15, 1),
-    (16, 1), (17, 1), (18, 1), (19, 1), (20, 1),
-    (21, 1), (22, 1), (23, 1), (24, 1), (25, 1),
-    (26, 1), (27, 1), (28, 1), (29, 1), (30, 1),
-    (31, 1), (32, 1), (33, 1), (34, 1), (35, 1),
-    (36, 1), (37, 1), (38, 1), (39, 1), (40, 1),
-    (41, 1), (42, 1), (43, 1), (44, 1), (45, 1),
-    (46, 1), (47, 1), (48, 1), (49, 1), (50, 1);
+    (1, 1), (1, 2), (1, 3), (2, 1), (2, 2),
+    (3, 5), (3, 6), (4, 1), (4, 12), (5, 3),
+    (5, 4), (6, 1), (6, 2), (6, 7), (7, 10),
+    (7, 11), (8, 1), (9, 1), (9, 2), (10, 4),
+    (10, 5), (11, 1), (11, 2), (11, 3), (11, 4),
+    (12, 8), (12, 9), (13, 1), (13, 2), (14, 3),
+    (15, 1), (15, 2), (15, 3), (15, 4), (15, 5),
+    (16, 6), (17, 1), (17, 2), (18, 15), (19, 1),
+    (20, 2), (20, 3), (21, 1), (22, 7), (23, 1),
+    (24, 2), (25, 1), (25, 9), (26, 4), (27, 1);
 
 INSERT INTO parking_sessions (car_id, space_id, entered_at, exited_at) VALUES
     (27, 7, '2026-12-01 08:10', '2026-12-01 11:10'),
@@ -577,7 +577,7 @@ FROM parking_sessions ps
 JOIN cars c ON ps.car_id = c.car_id
 GROUP BY c.car_id, c.plate_number
 ORDER BY total_time DESC
-LIMIT 1;
+FETCH FIRST 1 ROWS WITH TIES;
 
 
 SELECT
@@ -591,13 +591,14 @@ ORDER BY total DESC;
 
 
 SELECT
+s.space_id,
 s.space_number,
 COUNT(ps.session_id) AS total
 FROM parking_spaces s
 LEFT JOIN parking_sessions ps ON s.space_id = ps.space_id
 GROUP BY s.space_id, s.space_number
 ORDER BY total 
-LIMIT 1;
+FETCH FIRST 1 ROWS WITH TIES;
 
 
 SELECT
